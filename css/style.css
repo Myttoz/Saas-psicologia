@@ -47,7 +47,7 @@ body {
 /* marca d'água discreta da identidade visual em todo o fundo */
 body::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   background-image: url('../assets/logo.jpeg');
   background-repeat: repeat;
@@ -203,7 +203,7 @@ html.app-bloqueado .app { visibility: hidden; }
   margin-bottom: .2rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all .2s;
+  transition: background .12s, color .12s, border-color .12s;
 }
 
 .nav-item:hover {
@@ -357,7 +357,7 @@ html.app-bloqueado .app { visibility: hidden; }
   border-radius: 10px;
   font-weight: 700;
   font-size: .86rem;
-  transition: all .2s;
+  transition: background .12s, color .12s, border-color .12s;
   border: 1px solid transparent;
 }
 
@@ -500,7 +500,6 @@ html.app-bloqueado .app { visibility: hidden; }
   border-radius: var(--radius-lg);
   overflow-x: auto;
   overflow-y: hidden;
-  box-shadow: var(--shadow);
   margin-bottom: 1rem;
   width: 100%;
   cursor: grab;
@@ -754,7 +753,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   font-size: .78rem;
   font-weight: 700;
   color: var(--text);
-  transition: all .2s;
   cursor: pointer;
 }
 
@@ -850,8 +848,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   position: fixed;
   inset: 0;
   background: rgba(46,58,51,.45);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
   z-index: 100;
   display: none;
   align-items: center;
@@ -871,18 +867,12 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   overflow-y: auto;
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border);
-  animation: mo .35s ease;
   display: none;
   position: relative;
   margin: auto;
 }
 
 .modal.show-modal { display: block; }
-
-@keyframes mo {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
 
 .modal-header {
   display: flex;
@@ -934,7 +924,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   font-weight: 700;
   z-index: 200;
   opacity: 0;
-  transition: all .35s ease;
+  transition: transform .15s ease, opacity .15s ease;
   pointer-events: none;
   box-shadow: var(--shadow-md);
 }
@@ -971,7 +961,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   color: var(--text-muted);
   font-size: .78rem;
   font-weight: 800;
-  transition: all .18s;
+  transition: background .12s, color .12s;
 }
 
 .month-btn:hover { background: var(--primary-light); color: var(--primary-dark); }
@@ -1269,7 +1259,7 @@ svg { display: block; }
   overflow: hidden;
 }
 
-.agenda-chip:hover { filter: brightness(.96); }
+.agenda-chip:hover { background: #E7ECE8; }
 
 .agenda-chip .chip-hora {
   display: block;
@@ -1426,7 +1416,7 @@ svg { display: block; }
   width: 0;
   background: var(--accent);
   border-radius: 999px;
-  transition: width .8s linear;
+  transition: width .2s linear;
 }
 
 .progresso-barra.concluido { background: var(--success); }
