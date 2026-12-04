@@ -285,6 +285,12 @@ function jwt(payload) {
   await check('campo de código MFA existe no login', html.includes('id="loginMfaCodigo"'));
   await check('só contas criadas pela profissional', html.includes('Somente contas criadas pela profissional'));
   await check('CSP bloqueia objetos e frames', html.includes("object-src 'none'") && html.includes("frame-ancestors 'none'"));
+  const portalHtml = fs.readFileSync(DIR + 'portal.html', 'utf8');
+  const cspIndex = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];
+  const cspPortal = (portalHtml.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];
+  await check('portal do paciente também tem CSP (o GitHub Pages ignora _headers)',
+    typeof cspPortal === 'string' && cspPortal.includes("connect-src"));
+  await check('as duas páginas usam a mesma CSP', cspIndex === cspPortal);
   const headers = fs.readFileSync(DIR + '_headers', 'utf8');
   await check('cabeçalhos HTTP publicam a CSP', headers.includes('Content-Security-Policy'));
   await check('cabeçalhos impedem clique de terceiros', headers.includes('X-Frame-Options: DENY'));
