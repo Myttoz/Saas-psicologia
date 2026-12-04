@@ -6,7 +6,26 @@
     <description>Versões e novidades do Gestão de Pacientes (SaaS by Myttoz).</description>
     <language>pt-BR</language>
     <atom:link href="https://myttoz.github.io/Saas-psicologia/releases.rss" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 24 Nov 2026 14:22:27 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 17:55:35 GMT</lastBuildDate>
+<item>
+  <title>v2.0.0</title>
+  <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.0</link>
+  <guid isPermaLink="true">https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.0</guid>
+  <pubDate>Fri, 04 Dec 2026 17:55:21 GMT</pubDate>
+  <description><![CDATA[<h2>v2.0.0 — Portal do paciente, escalas e recibo completo</h2>
+<p>A grande atualização do sistema: o paciente passa a ter o próprio portal (com recados, recibos e o termo assinado), o sistema ganhou escalas psicológicas e tudo ficou bem mais rápido para abrir e rolar.</p>
+<p><strong>Data:</strong> 04/12/2026</p>
+<h2>✨ Novidades</h2>
+<ul><li><strong>Portal do paciente</strong>: a profissional convida por e-mail, o paciente cria a própria senha e entra pelo site. Pela sidebar ele vê <strong>Início</strong>, <strong>Recados</strong>, <strong>Recibos</strong>, <strong>Escalas</strong> e <strong>Privacidade</strong>. O convite pode ser revogado e reenviado pela ficha do paciente.</li><li><strong>Termo de consentimento e anamnese assinados na nuvem</strong>: o paciente lê, digita o nome e assina no celular. A assinatura fica guardada no Supabase e a psicóloga vê o status na ficha. Tem botão <strong>Comprovante</strong> para imprimir ou salvar em PDF, e o texto muda entre *Termo de consentimento* e *Anamnese* — sem apagar o que a profissional já escreveu.</li><li><strong>Escalas PHQ-9, GAD-7 e DASS-21</strong>: com histórico por paciente, resultado cifrado (AES-GCM) e aviso de que o resultado não é diagnóstico. Também dá para criar <strong>escalas próprias</strong> de perguntas com pontuação, e as questões podem ser minimizadas na tela.</li><li><strong>WhatsApp com 4 modelos prontos</strong>: confirmação, lembrete, retorno e aviso de falta — escolhe, copia ou envia. Sem API e sem custo.</li><li><strong>Recibo em PDF com assinatura</strong>: baixa o comprovante com a assinatura digitada, a marca d&#x27;água e os dados da profissional (CRP <code>04/74163</code>).</li><li><strong>Histórico de recibos</strong> no portal do paciente, com o comprovante de cada um.</li><li><strong>Selo &quot;Nova resposta&quot;</strong> nos recados do portal e aviso quando não é possível marcar como lida.</li><li><strong>Aviso de guarda dos registros</strong> no prontuário, lembrando que o texto é cifrado e que a senha não tem recuperação.</li><li><strong>Backup automático semanal</strong> no GitHub (secret do banco) e backup local pela pasta <code>Backup/</code> com o atalho <code>backup-psi</code>.</li></ul>
+<h2>🔧 Melhorias</h2>
+<ul><li><strong>Abre na hora</strong>: os modais de lançamento, cadastro e edição aparecem sem passar por estado transparente. Tiramos o desfoque do fundo, a animação de abertura e as transições genéricas — o que antes travava vários segundos.</li><li><strong>Rolagem fluida</strong>: listas e tabelas rolam sem engasgar (sem sombra em contêiner rolável, sem filtro no hover, transições de 0,12s só nas cores).</li><li><strong>Visual novo do sidebar do portal</strong> com a mesma paleta do sistema (<code>#7A9E8F</code>, <code>#C16A4A</code>, <code>#F7F6F2</code>).</li><li>Título curto na tabela de pacientes, modelo de pergunta conforme o tipo de escala e botão da ficha consertado na aba Escalas.</li><li>Publicação do GitHub Pages sem erro de artefato duplicado.</li></ul>
+<h2>🐛 Correções</h2>
+<ul><li>Trocar de paciente na aba Escalas agora atualiza a tela.</li><li>Separador do PDF não corta mais o texto em duas linhas.</li><li>Aviso ao salvar escala aponta para o histórico certo.</li><li>O aviso de resposta não lida não some mais sem motivo.</li><li>Cache do portal e do <code>service worker</code> tratam <code>portal.html</code> corretamente.</li></ul>
+<h2>🔒 Segurança</h2>
+<ul><li><strong>CSP agora também no <code>portal.html</code></strong>: descobrimos que o GitHub Pages ignora o arquivo <code>_headers</code>, então o portal do paciente estava sem Content Security Policy na publicação. Corrigido com <code>&lt;meta&gt;</code> igual ao da página principal, e um teste novo impede que volte a acontecer.</li><li>Auditoria de segurança completa antes desta release: <strong>29 baterias verdes</strong>, RLS ligado em 9 tabelas com 47 políticas, nenhuma <code>service_role</code> no navegador, escape de HTML em todos os campos, trava de força bruta (3 tentativas → 30s), registro de senha em PBKDF2 e proteção contra fórmula maliciosa no CSV.</li><li><code>PROMPT-AUDITORIA-SEGURANCA.md</code>: prompt genérico, reutilizável em qualquer projeto, com os 14 testes de ataque e as verificações de código.</li></ul>
+<h2>🚀 Como atualizar</h2>
+<p>1. Abra https://myttoz.github.io/Saas-psicologia/ e recarregue com <strong>Ctrl+Shift+R</strong> (ou Command+Shift+R) três vezes — é o cache do aplicativo. 2. Para o portal do paciente: use o convite enviado por e-mail ou reenvie pela ficha do paciente. 3. Nada do que já existia foi perdido: login, MFA, RLS, AES-GCM, chave <code>anon</code>, WhatsApp, recibo, CRP, cores e logo continuam iguais.</p>]]></description>
+</item>
 <item>
   <title>v1.7.0</title>
   <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v1.7.0</link>
