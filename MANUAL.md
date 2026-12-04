@@ -12,6 +12,7 @@ página inicial traz só uma apresentação curta.
 ```
 Saas Psicologa/
 ├── index.html           # Página principal (abra este arquivo no navegador)
+├── portal.html          # Portal do paciente (convite, recados, recibos, termo)
 ├── css/
 │   └── style.css        # Estilos visuais
 ├── js/
@@ -20,38 +21,48 @@ Saas Psicologa/
 │   ├── data.js          # Dados, regra de cálculo e armazenamento local
 │   ├── backend.js       # Login, MFA, auditoria e sincronização com Supabase
 │   ├── meses.js         # Navegação mensal clicável
+│   ├── anos.js          # Gestão anual
 │   ├── hoje.js          # Painel Hoje + fluxo de sessão com cronômetro
 │   ├── seguranca.js     # Senha do prontuário, chave AES e trilha de acesso
 │   ├── app.js           # Navegação, modais, utilitários
 │   ├── agenda.js        # Grade semanal
-│   ├── pacientes.js     # Cadastro de pacientes
+│   ├── pacientes.js     # Cadastro de pacientes + consentimento/anamnese
 │   ├── fontes.js        # Cadastro de convênios
 │   ├── lancamentos.js   # Atendimentos + série semanal
+│   ├── escalas.js       # PHQ-9, GAD-7, DASS-21 e escalas próprias
 │   ├── situacao.js      # Situação dos pagamentos
-│   ├── resumos.js       # Totais mensais por convênio
-│   ├── backup.js        # Exportar/importar/restaurar backup (JSON, com evoluções)
+│   ├── resumos.js       # Totais mensais + CSV do contador e relatório
+│   ├── backup.js        # Exportar/importar/restaurar backup (JSON)
 │   ├── prontuario.js    # Evoluções por sessão + modelos rápidos
 │   ├── whatsapp.js      # Confirmação com mensagem pronta (sem API/custo)
-│   └── recibos.js       # Recibo para impressão/PDF + dados profissionais
+│   ├── recibos.js       # Recibo para impressão/PDF + dados profissionais
+│   ├── portal.js        # Acesso do paciente (convite, senha, recados)
+│   └── portal-app.js    # Telas do portal (recibos, termo, escalas)
+├── tests/               # 29 baterias de teste (node tests/rodar.js)
 ├── assets/              # Identidade visual + ícones do app (192/512)
 ├── manifest.webmanifest # Dados para instalar no celular
 ├── sw.js                # Service worker (deixa o sistema disponível offline)
+├── _headers             # CSP e cabeçalhos (atenção: GitHub Pages ignora)
 ├── supabase/
 │   ├── schema.sql       # Tabelas, RLS, auditoria e regra do MFA
 │   └── COMO_CONFIGURAR.md # Guia pessoal: contas, senhas e MFA
 ├── .github/workflows/
 │   ├── deploy.yml       # Publicação automática no GitHub Pages
+│   ├── testes.yml       # Conferência "Conferir testes" a cada push
 │   └── release.yml      # Release automática ao empurrar uma tag v*
 ├── scripts/
+│   ├── subirpsi         # Linux: commit + push + tag/release
 │   ├── gerar_feed.py    # Gera os feeds a partir das releases do GitHub
 │   ├── publicar.ps1     # Windows 11: commit + push + tag/release
 │   └── baixar.ps1       # Windows 11: trazer a versão mais recente
+├── Backup/              # Dumps semanais (dados NÃO versionados)
 ├── releases.rss         # Feed RSS 2.0 recomendado (para o start.me)
 ├── releases.xml         # Mesmo feed, com extensão .xml
 ├── Livia/               # Documentos pessoais (NÃO versionar — está no .gitignore)
 ├── Removidos/           # Histórico/rascunhos pessoais (NÃO versionado)
 ├── README.md            # Apresentação curta do site
 ├── MANUAL.md            # Este arquivo
+├── PROMPT-AUDITORIA-SEGURANCA.md # Prompt genérico de auditoria de segurança
 ├── RELEASE_NOTES_v*.md   # Notas de cada versão publicada
 └── .gitignore           # Arquivos ignorados pelo git
 ```
@@ -544,7 +555,7 @@ da checklist abaixo (celulares, nuvem, recibo e Windows).
 
 ## Como saber se está tudo bem (testes automáticos)
 
-As 20 baterias de teste agora moram na pasta `tests/` do projeto, junto do código —
+As 29 baterias de teste agora moram na pasta `tests/` do projeto, junto do código —
 não ficam mais só no computador. A cada publicação, o GitHub abre a conferência
 **Conferir testes** e verifica: sintaxe dos arquivos, IDs da tela, login, backup,
 nuvem, WhatsApp, recibo, segurança e padrão de versões.
@@ -592,7 +603,7 @@ git status                  # o que mudou
 git diff                    # mudanças ainda não confirmadas
 git log --oneline           # histórico dos commits
 git tag -l                  # versões já marcadas
-node tests/rodar.js         # roda as 20 baterias de teste
+node tests/rodar.js         # roda as 29 baterias de teste
 ```
 
 > A pasta `Livia/` (documentos pessoais) e `backup-*.json` estão no
