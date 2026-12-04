@@ -4,7 +4,12 @@
 set -euo pipefail
 
 # Encontra o projeto pelo próprio arquivo, sem depender do usuário/pasta.
-PROJETO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# readlink -f resolve symlinks (atalho em ~/bin apontando para este arquivo).
+FONTE="${BASH_SOURCE[0]}"
+if RESOLVIDO="$(readlink -f "$FONTE" 2>/dev/null)" && [ -n "$RESOLVIDO" ]; then
+  FONTE="$RESOLVIDO"
+fi
+PROJETO="$(cd "$(dirname "$FONTE")/.." && pwd)"
 RAMO="main"
 SIMULAR=0
 

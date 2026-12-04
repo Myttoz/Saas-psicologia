@@ -21,7 +21,13 @@ set -euo pipefail
 
 # Encontra o projeto pelo próprio arquivo, sem depender do usuário/pasta.
 # Assim o atalho funciona em qualquer máquina (inclusive no GitHub).
-PROJETO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# readlink -f resolve symlinks: assim funciona tanto em scripts/ quanto
+# quando o atalho ~/bin/subirpsi é um link para este arquivo.
+FONTE="${BASH_SOURCE[0]}"
+if RESOLVIDO="$(readlink -f "$FONTE" 2>/dev/null)" && [ -n "$RESOLVIDO" ]; then
+  FONTE="$RESOLVIDO"
+fi
+PROJETO="$(cd "$(dirname "$FONTE")/.." && pwd)"
 RAMO="main"
 TIPOS="feat|fix|security|docs|style|refactor|test|chore"
 
