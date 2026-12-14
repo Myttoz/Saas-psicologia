@@ -429,9 +429,31 @@ internet. As alterações são sincronizadas com a nuvem quando há conexão.
 8. ✅ Recibo oficial da Receita com CPF do paciente e código de verificação.
 9. ✅ Testes dentro do projeto (`tests/`) e conferência automática no GitHub a
    cada publicação.
+10. ✅ **Keep-alive do Supabase** (`.github/workflows/keep-alive.yml`): bate na
+   API do banco duas vezes por semana (segundas e quintas, 03:00 de Brasília)
+   para o plano Free não pausar o projeto por inatividade.
 
 > A chave anon é pública e pode ficar no site. Cada projeto Supabase tem as
 > próprias chaves: as do projeto de Finanças não servem aqui.
+
+### Se o Supabase pausar (o site abre, mas nada carrega)
+
+No plano Free o projeto é pausado após ~7 dias sem requisição. Quando isso
+acontece, o endereço `<projeto>.supabase.co` some do DNS: o site abre normal,
+mas login e dados falham com "Fetch failed" ou `DNS_PROBE_FINISHED_NXDOMAIN`.
+
+Conserto (leva 1 minuto):
+
+1. Abra https://supabase.com/dashboard e veja a lista de projetos.
+2. Se aparecer **Paused**, clique em **Restore project** e aguarde ~1 minuto.
+3. Se disser **Healthy** mas o site continuar falhando, faça **Pause** e depois
+   **Resume** (isso reregistra o DNS) — ou reinicie o projeto em
+   **Project Settings → General**.
+4. Recarregue o site com **Ctrl+Shift+R**.
+
+Para não acontecer de novo, confira de vez em quando em
+**GitHub → Actions → "Manter Supabase acordado"** se o workflow continua
+**verde**. Ele também pode ser rodado na mão em **Run workflow**.
 
 ## Novidades de cada versão (release)
 

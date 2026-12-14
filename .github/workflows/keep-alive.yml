@@ -1,0 +1,67 @@
+name: Manter Supabase acordado (keep-alive)
+
+# O plano Free do Supabase pausa o projeto após ~7 dias sem nenhuma
+# requisição. Quando pausa, o hostname <ref>.supabase.co some do DNS
+# (NXDOMAIN) e o site abre, mas login e dados falham com "Fetch failed".
+# Abrir o painel do Supabase NÃO conta como atividade: precisa bater na API.
+#
+# Este workflow bate na REST API 2x por semana (segundas e quintas,
+# 06:00 UTC = 03:00 de Brasília). Mesmo com a RLS devolvendo 401, a
+# requisição chega ao PostgREST e executa a query no Postgres — isso
+# já conta como atividade e mantém o projeto acordado.
+#
+# Segurança: usamos só a chave ANON (pública por design, é a mesma que
+# está em js/config.js). A chave service_role NUNCA entra aqui: ela
+# pula a RLS.
+on:
+  schedule:
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:   # permite rodar na mão (Actions > Run workflow)
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping na API do Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Requisição leve na REST API
+        env:
+          SUPABASE_URL: https://wrdkbafdzjsqonyidrwv.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyZGtiYWZkempzcW9ueWlkcnd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MTIyNDMsImV4cCI6MjExMDk4ODI0M30.sFhoybS6jwyPmcDgGo7UIb0XN__UPbpNnBGPjgbX0bo
+        run: |
+          set -e
+          falhou=0
+
+          # 1) SELECT numa tabela real: chega no Postgres (o que conta
+          #    como atividade). 401/42501 é esperado e está tudo bem —
+          #    é a RLS fazendo o trabalho dela.
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            "${SUPABASE_URL}/rest/v1/dados?select=user_id&limit=1" || echo "000")
+          echo "SELECT na tabela dados: HTTP ${status}"
+          if [ "${status}" = "000" ] || [ "${status}" -ge 500 ]; then
+            falhou=1
+          fi
+
+          # 2) Raiz da API (OpenAPI): devolve 200 e serve de confirmação
+          #    extra de que o projeto está respondendo.
+          status2=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            "${SUPABASE_URL}/rest/v1/" || echo "000")
+          echo "Raiz da API REST: HTTP ${status2}"
+          if [ "${status2}" = "000" ] || [ "${status2}" -ge 500 ]; then
+            falhou=1
+          fi
+
+          if [ "${falhou}" -eq 1 ]; then
+            echo "::error::Supabase não respondeu (HTTP ${status} / ${status2})."
+            echo "Se o DNS falhou (HTTP 000), o projeto pode estar pausado:"
+            echo "abra supabase.com/dashboard e clique em Restore project."
+            exit 1
+          fi
+
+          echo "Supabase acordado. HTTP ${status} e HTTP ${status2}."

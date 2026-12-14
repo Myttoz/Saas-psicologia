@@ -297,6 +297,20 @@ function jwt(payload) {
   await check('release automática por tag', fs.readFileSync(DIR + '.github/workflows/release.yml', 'utf8').includes("tags:\n      - 'v*'"));
   await check('release usa as notas da versão', fs.readFileSync(DIR + '.github/workflows/release.yml', 'utf8').includes('--notes-file'));
 
+  console.log('\n[8] Keep-alive do Supabase (não deixa o plano Free pausar)');
+  const keepAlive = fs.readFileSync(DIR + '.github/workflows/keep-alive.yml', 'utf8');
+  const chaveSite = (fs.readFileSync(DIR + 'js/config.js', 'utf8').match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1];
+  await check('existe o workflow de keep-alive', keepAlive.includes('cron:'));
+  await check('agenda fixa 2x por semana (seg/qui)', keepAlive.includes("'0 6 * * 1,4'"));
+  await check('pode ser rodado na mão (workflow_dispatch)', keepAlive.includes('workflow_dispatch:'));
+  await check('bate na API com a chave anon do próprio site',
+    typeof chaveSite === 'string' && keepAlive.includes(chaveSite));
+  await check('keep-alive não tem chave service_role',
+    !/service_role\s*:/i.test(keepAlive));
+  await check('permissão mínima no workflow', keepAlive.includes('contents: read'));
+  await check('aponta para o projeto real',
+    keepAlive.includes('https://wrdkbafdzjsqonyidrwv.supabase.co'));
+
   console.log('\n' + (falhas === 0 ? 'TODOS OS TESTES PASSARAM' : falhas + ' TESTE(S) FALHARAM'));
   process.exit(falhas === 0 ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });
