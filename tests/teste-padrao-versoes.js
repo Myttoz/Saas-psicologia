@@ -48,6 +48,7 @@ const ultima = cp.execSync('git tag --list "v[0-9]*.[0-9]*.[0-9]*" --sort=-v:ref
   { cwd: raiz, encoding: 'utf8' }).trim().split('\n')[0].slice(1).split('.').map(Number);
 const proxPatch = 'v' + ultima[0] + '.' + ultima[1] + '.' + (ultima[2] + 1);
 const proxMinor = 'v' + ultima[0] + '.' + (ultima[1] + 1) + '.0';
+const proxMajor = 'v' + (ultima[0] + 1) + '.0.0';
 const rx = s => new RegExp(s.replace(/\./g, '\\.'));
 
 function estadoDasNotas() {
@@ -76,7 +77,8 @@ check('sem prefixo "adiciona" vira feat', /Prefixo sugerido adicionado: feat/.te
 check('"adiciona" gera minor', /Descrição: feat: adiciona relatório mensal/.test(r.stdout) && rx('Versão:    ' + proxMinor).test(r.stdout));
 
 r = rodar(['feat!: muda o login', '--dry-run']);
-check('breaking gera major', /Versão:    v2\.0\.0/.test(r.stdout));
+check('breaking gera major', rx('Versão:    ' + proxMajor).test(r.stdout),
+  (String(r.stdout).match(/Versão:\s+\S+/) || [])[0]);
 
 r = rodar(['bug: teste', '--dry-run']);
 check('prefixo desconhecido é recusado', r.status !== 0 && /não reconhecido/.test(r.stderr));
