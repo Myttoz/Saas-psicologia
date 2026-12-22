@@ -6,7 +6,27 @@
     <description>Versões e novidades do Gestão de Pacientes (SaaS by Myttoz).</description>
     <language>pt-BR</language>
     <atom:link href="https://myttoz.github.io/Saas-psicologia/releases.rss" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 17:55:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:43:17 GMT</lastBuildDate>
+<item>
+  <title>v2.0.1</title>
+  <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.1</link>
+  <guid isPermaLink="true">https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.1</guid>
+  <pubDate>Tue, 22 Dec 2026 12:43:00 GMT</pubDate>
+  <description><![CDATA[<h2>v2.0.1 — Título curto do lançamento</h2>
+<p>Uma frase explicando o que mudou, em linguagem simples.</p>
+<p><strong>Data:</strong> 14/12/2026</p>
+<h2>✨ Novidades</h2>
+<ul><li>Item novo (o que a pessoa consegue fazer agora).</li></ul>
+<h2>🔧 Melhorias</h2>
+<ul><li>O que ficou mais bonito, rápido ou fácil.</li></ul>
+<h2>🐛 Correções</h2>
+<ul><li>O que estava errado e agora foi resolvido.</li></ul>
+<h2>🔒 Segurança</h2>
+<ul><li>Ajustes de acesso, senha ou proteção de dados (quando houver).</li></ul>
+<h2>🚀 Como atualizar</h2>
+<p>1. Abra o site e recarregue com <strong>Ctrl+F5</strong> (ou Command+R). 2. Se estiver no celular, feche e abra o aplicativo novamente.</p>
+<p>Saas by Myttoz</p>]]></description>
+</item>
 <item>
   <title>v2.0.0</title>
   <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.0</link>
