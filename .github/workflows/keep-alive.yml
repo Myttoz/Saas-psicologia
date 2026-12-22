@@ -25,13 +25,14 @@ jobs:
   ping:
     name: Ping na API do Supabase
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - name: Requisição leve na REST API
         env:
           SUPABASE_URL: https://wrdkbafdzjsqonyidrwv.supabase.co
           SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyZGtiYWZkempzcW9ueWlkcnd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MTIyNDMsImV4cCI6MjExMDk4ODI0M30.sFhoybS6jwyPmcDgGo7UIb0XN__UPbpNnBGPjgbX0bo
         run: |
-          set -e
+          set -euo pipefail
           falhou=0
 
           # 1) SELECT numa tabela real: chega no Postgres (o que conta
