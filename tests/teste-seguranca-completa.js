@@ -305,6 +305,8 @@ function jwt(payload) {
   await check('pode ser rodado na mão (workflow_dispatch)', keepAlive.includes('workflow_dispatch:'));
   await check('bate na API com a chave anon do próprio site',
     typeof chaveSite === 'string' && keepAlive.includes(chaveSite));
+  await check('usa health do Auth (retorna 200, conta como atividade)',
+    keepAlive.includes('/auth/v1/health'));
   await check('keep-alive não tem chave service_role',
     !/service_role\s*:/i.test(keepAlive));
   await check('permissão mínima no workflow', keepAlive.includes('contents: read'));

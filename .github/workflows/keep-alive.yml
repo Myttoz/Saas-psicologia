@@ -47,13 +47,13 @@ jobs:
             falhou=1
           fi
 
-          # 2) Raiz da API (OpenAPI): devolve 200 e serve de confirmação
-          #    extra de que o projeto está respondendo.
+          # 2) Health do Auth: retorna SEMPRE 200 e não precisa de
+          #    permissão. É a garantia de que o projeto está vivo —
+          #    uma resposta 2xx conta como atividade para o Supabase.
           status2=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
-            "${SUPABASE_URL}/rest/v1/" || echo "000")
-          echo "Raiz da API REST: HTTP ${status2}"
+            "${SUPABASE_URL}/auth/v1/health" || echo "000")
+          echo "Health do Auth: HTTP ${status2}"
           if [ "${status2}" = "000" ] || [ "${status2}" -ge 500 ]; then
             falhou=1
           fi
