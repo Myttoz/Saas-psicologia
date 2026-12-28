@@ -2,9 +2,9 @@
 const fs = require('fs');
 const cp = require('child_process');
 const raiz = require('path').resolve(__dirname, '..') + '/';
-const linux = fs.readFileSync(raiz + 'scripts/subirpsi', 'utf8');
+const linux = fs.readFileSync(raiz + 'scripts/uppsi', 'utf8');
 const win = fs.readFileSync(raiz + 'scripts/publicar.ps1', 'utf8');
-const baixar = fs.readFileSync(raiz + 'scripts/baixarpsi', 'utf8');
+const baixar = fs.readFileSync(raiz + 'scripts/downpsi', 'utf8');
 const winBaixar = fs.readFileSync(raiz + 'scripts/baixar.ps1', 'utf8');
 const readme = fs.readFileSync(raiz + 'README.md', 'utf8');
 const manual = fs.readFileSync(raiz + 'MANUAL.md', 'utf8');
@@ -16,7 +16,7 @@ function check(nome, cond, extra) {
   if (!cond) falhas++;
 }
 function rodar(args) {
-  return cp.spawnSync(raiz + 'scripts/subirpsi', args, {
+  return cp.spawnSync(raiz + 'scripts/uppsi', args, {
     cwd: raiz, encoding: 'utf8'
   });
 }
@@ -30,13 +30,13 @@ check('Linux sobe 1º número para breaking', /e_breaking[\s\S]{0,160}maior=\$\(
 check('Linux cria notas a partir do modelo', /cp \.github\/RELEASE_TEMPLATE\.md "\$NOTA"/.test(linux));
 check('Linux recusa tag repetida', /git ls-remote --exit-code --tags origin/.test(linux));
 check('Linux mostra o estado antes de publicar', /=== 1\/5: estado local ===/.test(linux));
-check('baixarpsi agora só recomenda o nome do atalho', /Dica: subirpsi \(ele sugere/.test(baixar));
+check('downpsi agora só recomenda o nome do atalho', /Dica: uppsi \(ele sugere/.test(baixar));
 
 // O GitHub roda os testes com outro usuário e outra pasta. O atalho precisa
 // encontrar o projeto por ele mesmo, não pelo endereço da casa da psicóloga.
 const os = require('os');
 const homeTemporaria = fs.mkdtempSync(require('path').join(os.tmpdir(), 'psi-home-'));
-const rPortatil = cp.spawnSync(raiz + 'scripts/subirpsi', ['docs: texto', 'v9.9.9', '--dry-run'], {
+const rPortatil = cp.spawnSync(raiz + 'scripts/uppsi', ['docs: texto', 'v9.9.9', '--dry-run'], {
   cwd: os.tmpdir(), encoding: 'utf8',
   env: Object.assign({}, process.env, { HOME: homeTemporaria })
 });
@@ -97,7 +97,10 @@ check('Windows mostra o estado antes de publicar', /=== 1\/5: estado local ===/.
 check('baixar.ps1 recomenda o publicar.ps1 sem argumentos', /publicar\.ps1 \(ele sugere/.test(winBaixar));
 
 // ---------- Documentação ----------
-for (const [nome, texto] of [['README', readme], ['MANUAL', manual], ['COMO_CONFIGURAR', supabase]]) {
+check('README apresenta o site e a psicóloga',
+  /Lívia Ferreira/.test(readme) &&
+  /myttoz\.github\.io\/Saas-psicologia/.test(readme));
+for (const [nome, texto] of [['MANUAL', manual], ['COMO_CONFIGURAR', supabase]]) {
   check(nome + ' explica feat/fix/docs', /`feat:/.test(texto) && /`fix:/.test(texto) && /`docs:/.test(texto));
   check(nome + ' explica as três posições da versão', /2º número/.test(texto) && /3º número/.test(texto) && /1º número/.test(texto));
 }

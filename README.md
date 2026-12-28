@@ -1,96 +1,77 @@
-# Gestão de Pacientes
+<p align="center">
+  <img src="assets/icon-512.png" alt="Lívia Ferreira — Psicóloga" width="220">
+</p>
 
-![Logo](assets/logo.jpeg)
+<h1 align="center">Gestão de Pacientes · Lívia Ferreira</h1>
 
-[![Conferir testes](https://github.com/Myttoz/Saas-psicologia/actions/workflows/testes.yml/badge.svg)](https://github.com/Myttoz/Saas-psicologia/actions/workflows/testes.yml)
+<p align="center">
+  Um lugar simples e seguro para organizar o dia a dia da clínica de<br>
+  <strong>Lívia Ferreira</strong>, psicóloga — com agenda, prontuário, recibos<br>
+  e um portal dedicado ao paciente.
+</p>
 
-Um lugar simples para organizar o dia a dia de uma clínica de psicologia:
-agenda, atendimentos, pacientes, convênios e recebimentos — tudo na mesma tela.
-Feito para abrir no computador e no celular, com os dados guardados na nuvem.
+<p align="center">
+  <a href="https://myttoz.github.io/Saas-psicologia/"><img src="https://img.shields.io/badge/site%20online-gest%C3%A3o%20de%20pacientes-7A9E8F?style=for-the-badge" alt="Site online"></a>
+  <a href="https://myttoz.github.io/Saas-psicologia/releases.rss"><img src="https://img.shields.io/badge/feed%20RSS-novidades-C16A4A?style=for-the-badge" alt="Feed RSS de novidades"></a>
+  <a href="https://github.com/Myttoz/Saas-psicologia/releases"><img src="https://img.shields.io/badge/releases-GitHub-7A9E8F?style=for-the-badge" alt="Releases no GitHub"></a>
+</p>
 
-## O que o site faz
+---
 
-- 📅 **Agenda semanal** com horários de 7h às 20h e criação rápida de sessões.
-- 🗓️ **Gestão Anual**: crie anos vazios, troque o ano em uso e exclua um ano só com senha e código.
-- ✅ **Painel do dia** com quem falta confirmar, quem deve e o valor a receber.
-- 👥 **Pacientes e convênios** cadastrados com busca e percentuais de repasse,
-  com ficha ampliada (nascimento, telefone, responsável e carteira).
-- 🔒 **Privacidade/LGPD**: autorização registrada por paciente e botão **Apagar dados** (com senha da conta e código do celular).
-- 💰 **Lançamentos e resumos** com o ganho e o repasse de cada atendimento.
-- 🧾 **Recibo oficial da Receita Federal**: o site prepara o texto com o CPF do
-  paciente, guarda o código de verificação e monta a mensagem para envio. O PDF
-  é emitido pela Receita e anexado por você.
-- 📄 **Comprovante simples** (sem validade oficial) como plano B.
-- 📲 **Confirmação pelo WhatsApp** com mensagem pronta, sem custo nem API.
-- 📒 **Prontuário cifrado** — as evoluções são escritas com AES-GCM; a senha
-  nunca fica salva em texto.
-- 📊 **Exportação para o contador** com os dados do mês prontos em planilha.
-- 🗂️ **Relatório mensal em CSV** com resumo, entradas pagas, pendências e faltas.
-- 📴 **Funciona offline** depois de instalado no celular.
+## 🌐 Acesse o site
 
-## Como entrar
+**https://myttoz.github.io/Saas-psicologia/**
 
-Acesse **https://myttoz.github.io/Saas-psicologia/**
+O sistema reúne, em uma única tela, tudo o que a profissional precisa para
+cuidar da rotina clínica com tranquilidade — no computador e no celular, com os
+dados guardados na nuvem e protegidos por login.
 
-A tela pede e-mail e senha. Use a conta que você mesma criou no Supabase. Se
-ativou a verificação em duas etapas, digite também o código de 6 números do
-aplicativo. Se ainda não ativou, use **🔐 Verificação em duas etapas** na barra
-lateral: cada conta cadastra o seu próprio QR no celular. Não há botão de
-Google: só entram as contas criadas por você.
+## 🧭 Conteúdo do site
 
-A **nuvem é a fonte da verdade**: ao entrar, os dados dela substituem os do
-navegador. Nada sobe automaticamente do computador para a nuvem. Para trazer
-dados de um backup, use **Importar backup** — o sistema pede a senha da conta
-e o código do aplicativo antes de aceitar.
+- **Hoje** — atendimentos do dia, quem falta confirmar, quem deve e o valor a receber.
+- **Agenda** — grade semanal com horários, presença e repetição de sessões.
+- **Pacientes e convênios** — cadastro completo, ficha do paciente e percentuais de repasse.
+- **Prontuário** — evoluções por sessão cifradas com AES-GCM.
+- **Escalas** — PHQ-9, GAD-7, DASS-21 e escalas personalizadas.
+- **Lançamentos e resumos** — ganho, repasse, relatórios mensais e exportação para o contador.
+- **Recibos** — recibo oficial da Receita Federal e comprovante simples em PDF.
+- **WhatsApp** — mensagens prontas para confirmação, lembrete e retorno.
+- **Portal do paciente** — [recados, recibos, escalas e termo de consentimento ou anamnese](https://myttoz.github.io/Saas-psicologia/portal.html) assinados na nuvem.
+- **Privacidade e LGPD** — autorização registrada por paciente e opção de apagar dados com segurança.
 
-## Privacidade
+## 👩‍⚕️ Sobre a psicóloga
 
-Cada conta vê somente os próprios dados. A autorização de cada paciente fica
-registrada na ficha, e qualquer paciente pode ter os dados apagados pelo botão
-**Apagar dados** (com senha da conta e código do celular). As evoluções do prontuário são
+**Lívia Ferreira** é psicóloga inscrita no **CRP 04/74163** e coautora do livro
+infantil [*A Menina do Sótão*](https://myttoz.github.io/menina-do-sotao/), ao lado
+de Helenice Aredes. Este espaço nasceu para simplificar sua rotina clínica e
+fortalecer o vínculo com seus pacientes, com ferramentas pensadas para o
+cuidado e para a privacidade.
+
+## 💌 Novidades
+
+Para acompanhar as atualizações do sistema, assine o feed RSS de novidades:
+**https://myttoz.github.io/Saas-psicologia/releases.rss**
+
+As versões publicadas também ficam em:
+**https://github.com/Myttoz/Saas-psicologia/releases**
+
+## 🔒 Privacidade
+
+Cada conta vê somente os próprios dados. As evoluções do prontuário são
 cifradas com uma chave que existe só na memória enquanto o prontuário está
-aberto; sem a senha, ninguém consegue lê-las — nem você. Guarde sua senha em
-local seguro, porque não há recuperação. O envio de mensagens pelo WhatsApp é
-feito por você: o sistema só prepara o texto.
+aberto — sem a senha, ninguém consegue lê-las. A autorização de cada paciente
+fica registrada na ficha, e os dados podem ser apagados a pedido. O envio de
+mensagens pelo WhatsApp é feito pela própria profissional: o sistema só prepara
+o texto.
 
 > Este sistema é uma ferramenta de organização. Ele não substitui as regras do
 > CFP, a LGPD nem assinatura digital.
 
-## Conferência automática
+## ✒️ Créditos
 
-O GitHub roda os testes sozinhos a cada publicação. O selo no topo fica **verde**
-quando tudo passou. Para ver cada conferência, abra
-https://github.com/Myttoz/Saas-psicologia/actions e procure **Conferir testes**.
-Se aparecer vermelho, não use aquela versão até eu conferir.
-
-No computador, a conferência também pode ser feita com `node tests/rodar.js`.
-
-## Documentação e novidades
-
-- Passo a passo completo: [MANUAL.md](MANUAL.md)
-- Configuração da nuvem e das senhas: [supabase/COMO_CONFIGURAR.md](supabase/COMO_CONFIGURAR.md)
-- Novidades de cada versão (feed para widgets como start.me):
-  https://myttoz.github.io/Saas-psicologia/releases.rss
-- Mesmo feed com extensão `.xml` (alternativa):
-  https://myttoz.github.io/Saas-psicologia/releases.xml
-- Feed do GitHub (alternativa):
-  https://github.com/Myttoz/Saas-psicologia/releases.atom
-
-**Regra de versão:** rode `subirpsi` no Linux (ou `.\scripts\publicar.ps1` no
-Windows) no lugar do `git push`. Ele sugere a descrição e a versão sozinhos e
-faz commit, push da tag e notas de release. Padrão adotado (exemplo saindo da
-`v1.2.0`):
-
-| Começo da mensagem | Quando usar | Versão |
-|---|---|---|
-| `feat: nova função` | algo novo no site | `v1.3.0` (2º número) |
-| `fix: corrige ...` | conserto de algo que já existia | `v1.2.1` (3º número) |
-| `security:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:` | segurança, textos, visual, organização, testes, automação | `v1.2.1` |
-| `feat!: ...` | muda o jeito de usar / quebra algo | `v2.0.0` (1º número) |
-
-Nunca reaproveite uma versão já publicada. O passo a passo está em
-`supabase/COMO_CONFIGURAR.md`.
+- **Psicóloga:** Lívia Ferreira · CRP 04/74163
+- **Sistema:** SaaS by Myttoz
 
 ---
 
-SaaS by Myttoz
+<p align="center">© 2026 Lívia Ferreira · Psicóloga · Feito com cuidado para a clínica e para os pacientes</p>

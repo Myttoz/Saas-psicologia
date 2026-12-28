@@ -124,7 +124,7 @@ Se você recriar o projeto, as chaves mudam — aí sim é preciso atualizar
 
 ## 4. Publicar uma nova versão (release automática)
 
-Você não precisa decorar comandos: rode `subirpsi` no Linux ou
+Você não precisa decorar comandos: rode `uppsi` no Linux ou
 `.\scripts\publicar.ps1` no Windows, de preferência **sem argumentos**. Ele:
 
 1. olha os arquivos mudados e sugere a mensagem (`fix:`, `feat:`, `docs:`...);
@@ -149,13 +149,13 @@ Se você escrever só a descrição, o atalho coloca o prefixo e avisa qual usou
 Se não escrever nada, sugere mensagem **e** versão. Exemplos no Linux:
 
 ```bash
-subirpsi                                  # sugere tudo
-subirpsi "corrige o filtro da agenda"     # sugere o prefixo e a versão
-subirpsi "feat: agenda nova" v1.3.0       # usa o que você passou
+uppsi                                     # sugere tudo
+uppsi "corrige o filtro da agenda"        # sugere o prefixo e a versão
+uppsi "feat: agenda nova" v1.3.0          # usa o que você passou
 ```
 
 Como os atalhos estão em `~/bin`, basta digitar o nome — não precisa escrever o
-caminho. `baixarpsi` traz a última versão. No Windows 11, use
+caminho. `downpsi` traz a última versão. No Windows 11, use
 `.\scripts\publicar.ps1` e `.\scripts\baixar.ps1` (aceitam os mesmos argumentos;
 para simular, use `-Simular`). O atalho recusa versão repetida: nunca
 reaproveite uma tag publicada. Preencha o arquivo de notas com as novidades

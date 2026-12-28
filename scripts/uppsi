@@ -13,16 +13,16 @@
 #   feat!:   mudança grande     -> v2.0.0  (primeiro número sobe)
 #
 # Uso:
-#   subirpsi                                   -> sugere mensagem e versão
-#   subirpsi "fix: corrige filtro"             -> sugere só a versão
-#   subirpsi "feat: agenda nova" v1.4.0        -> usa o que você passou
-#   subirpsi "..." v1.4.0 --dry-run            -> só mostra o que faria
+#   uppsi                                      -> sugere mensagem e versão
+#   uppsi "fix: corrige filtro"                -> sugere só a versão
+#   uppsi "feat: agenda nova" v1.4.0           -> usa o que você passou
+#   uppsi "..." v1.4.0 --dry-run               -> só mostra o que faria
 set -euo pipefail
 
 # Encontra o projeto pelo próprio arquivo, sem depender do usuário/pasta.
 # Assim o atalho funciona em qualquer máquina (inclusive no GitHub).
 # readlink -f resolve symlinks: assim funciona tanto em scripts/ quanto
-# quando o atalho ~/bin/subirpsi é um link para este arquivo.
+# quando o atalho ~/bin/uppsi é um link para este arquivo.
 FONTE="${BASH_SOURCE[0]}"
 if RESOLVIDO="$(readlink -f "$FONTE" 2>/dev/null)" && [ -n "$RESOLVIDO" ]; then
   FONTE="$RESOLVIDO"
@@ -39,7 +39,7 @@ for argumento in "$@"; do
     --dry-run) SIMULAR=1 ;;
     --*)
       echo "Opção desconhecida: $argumento" >&2
-      echo "Uso: subirpsi [\"tipo: mensagem\"] [vX.Y.Z] [--dry-run]" >&2
+      echo "Uso: uppsi [\"tipo: mensagem\"] [vX.Y.Z] [--dry-run]" >&2
       exit 1
       ;;
     *)

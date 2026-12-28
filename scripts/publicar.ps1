@@ -1,6 +1,6 @@
 # Sobe as alterações do SaaS da psicóloga para o GitHub (Windows 11 / PowerShell).
 #
-# Padrão adotado (iguais ao atalho subirpsi, do Linux):
+# Padrão adotado (iguais ao atalho uppsi, do Linux):
 #   feat:     nova função          -> v1.4.0  (2º número sobe)
 #   fix:      correção             -> v1.3.1  (3º número sobe)
 #   security: segurança            -> v1.3.1

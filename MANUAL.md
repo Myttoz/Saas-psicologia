@@ -51,7 +51,8 @@ Saas Psicologa/
 │   ├── testes.yml       # Conferência "Conferir testes" a cada push
 │   └── release.yml      # Release automática ao empurrar uma tag v*
 ├── scripts/
-│   ├── subirpsi         # Linux: commit + push + tag/release
+│   ├── uppsi            # Linux: commit + push + tag/release
+│   ├── downpsi          # Linux: traz a versão mais recente do GitHub
 │   ├── gerar_feed.py    # Gera os feeds a partir das releases do GitHub
 │   ├── publicar.ps1     # Windows 11: commit + push + tag/release
 │   └── baixar.ps1       # Windows 11: trazer a versão mais recente
@@ -470,9 +471,9 @@ feed antigo dentro do widget e adicione o endereço acima como novo.
 O feed do GitHub (`https://github.com/Myttoz/Saas-psicologia/releases.atom`)
 também existe, mas alguns leitores não conseguem acessá-lo.
 
-1. Rode `subirpsi` no Linux (ou `.\scripts\publicar.ps1` no Windows). Sem
+1. Rode `uppsi` no Linux (ou `.\scripts\publicar.ps1` no Windows). Sem
    argumentos, ele olha os arquivos mudados e sugere a mensagem e a versão.
-   Para escolher a descrição, rode `subirpsi "fix: corrige filtro da agenda"`.
+   Para escolher a descrição, rode `uppsi "fix: corrige filtro da agenda"`.
 2. O atalho cria `RELEASE_NOTES_vX.Y.Z.md` a partir do modelo, faz o commit,
    traz o que há no GitHub, envia `main` (publica o site) e envia a tag
    (publica a release e atualiza o feed).
@@ -589,7 +590,7 @@ nuvem, WhatsApp, recibo, segurança e padrão de versões.
 - No computador, rode `node tests/rodar.js` na pasta do projeto para conferir
   antes de publicar.
 
-Os atalhos `subirpsi` e `baixarpsi` também passaram a morar em `scripts/`
+Os atalhos `uppsi` e `downpsi` também passaram a morar em `scripts/`
 (versionados e testados). O que está em `~/bin` agora só chama esses arquivos —
 a forma de usar continua exatamente a mesma.
 
@@ -607,14 +608,14 @@ a forma de usar continua exatamente a mesma.
    uma mensagem pelo WhatsApp. Preencher a ficha de um paciente de teste e baixar
    o **Relatório mensal** para conferir o contato e os três blocos.
 6. Rodar `node tests/rodar.js` e conferir que todas as baterias passaram.
-7. Rodar `subirpsi` (ou `publicar.ps1`) para fechar com commit + tag da versão.
+7. Rodar `uppsi` (ou `publicar.ps1`) para fechar com commit + tag da versão.
 8. Depois da publicação, conferir o ✅ de **Conferir testes** no GitHub Actions.
 
 ## Versionamento (Git)
 
 Cada etapa concluída gera um commit na branch `main`. A pasta `Livia/` e a pasta
 `Removidos/` continuam fora do versionamento (estão no `.gitignore`). Use
-`subirpsi` / `publicar.ps1` para não esquecer a tag: o atalho faz commit, push de
+`uppsi` / `publicar.ps1` para não esquecer a tag: o atalho faz commit, push de
 `main` e push da tag, que gera a release automática. O padrão de mensagens e de
 versões está na seção "Novidades de cada versão (release)".
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Traz a versão mais recente do SaaS da psicóloga do GitHub para este computador.
-# Uso: baixarpsi [--dry-run]
+# Uso: downpsi [--dry-run]
 set -euo pipefail
 
 # Encontra o projeto pelo próprio arquivo, sem depender do usuário/pasta.
@@ -18,7 +18,7 @@ for argumento in "$@"; do
     --dry-run) SIMULAR=1 ;;
     *)
       echo "Opção desconhecida: $argumento" >&2
-      echo "Uso: baixarpsi [--dry-run]" >&2
+      echo "Uso: downpsi [--dry-run]" >&2
       exit 1
       ;;
   esac
@@ -39,7 +39,7 @@ fi
 if [ -n "$(git status --porcelain)" ]; then
   echo "ERRO: há alterações locais não salvas. Envie-as antes de baixar:" >&2
   git status --short >&2
-  echo "Dica: subirpsi (ele sugere a mensagem e a versão)" >&2
+  echo "Dica: uppsi (ele sugere a mensagem e a versão)" >&2
   exit 1
 fi
 
