@@ -6,7 +6,27 @@
     <description>Versões e novidades do Gestão de Pacientes (SaaS by Myttoz).</description>
     <language>pt-BR</language>
     <atom:link href="https://myttoz.github.io/Saas-psicologia/releases.rss" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 28 Dec 2026 12:12:54 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 23:53:17 GMT</lastBuildDate>
+<item>
+  <title>v2.0.3</title>
+  <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.3</link>
+  <guid isPermaLink="true">https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.3</guid>
+  <pubDate>Mon, 28 Dec 2026 23:52:48 GMT</pubDate>
+  <description><![CDATA[<h2>v2.0.3 — Novos atalhos e apresentação do site</h2>
+<p>Os atalhos do Linux agora se chamam <code>uppsi</code> e <code>downpsi</code>, e o README passou a apresentar o site e a psicóloga Lívia Ferreira.</p>
+<p><strong>Data:</strong> 28/12/2026</p>
+<h2>✨ Novidades</h2>
+<ul><li>README renovado com a apresentação do site, da psicóloga <strong>Lívia Ferreira</strong> (CRP 04/74163) e dos recursos disponíveis, no mesmo estilo dos projetos *A Menina do Sótão* e *Helenice Aredes*.</li></ul>
+<h2>🔧 Melhorias</h2>
+<ul><li>Atalhos do Linux renomeados no projeto para <code>uppsi</code> (publicar) e <code>downpsi</code> (baixar a versão mais recente), acompanhando os nomes usados no terminal.</li><li>Documentação, mensagens dos scripts e testes atualizados para os novos nomes.</li></ul>
+<h2>🐛 Correções</h2>
+<ul><li>Nenhuma correção de comportamento do site nesta versão.</li></ul>
+<h2>🔒 Segurança</h2>
+<ul><li>Nenhuma alteração de segurança nesta versão.</li></ul>
+<h2>🚀 Como atualizar</h2>
+<p>1. Abra o site e recarregue com <strong>Ctrl+F5</strong> (ou Command+R). 2. Se estiver no celular, feche e abra o aplicativo novamente.</p>
+<p>Saas by Myttoz</p>]]></description>
+</item>
 <item>
   <title>v2.0.2</title>
   <link>https://github.com/Myttoz/Saas-psicologia/releases/tag/v2.0.2</link>
